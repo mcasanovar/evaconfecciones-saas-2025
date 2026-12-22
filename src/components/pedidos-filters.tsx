@@ -30,7 +30,8 @@ export function PedidosFilters({
   onLoadAll,
 }: PedidosFiltersProps) {
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 5 }, (_, i) => currentYear - i);
+  // Incluye los 2 años siguientes (p. ej. 2027 y 2028 en 2026) y los 4 anteriores
+  const years = Array.from({ length: 7 }, (_, i) => currentYear + 2 - i);
 
   const handleEstadoCheckboxChange = (value: string) => {
     if (value === "TODOS") {
